@@ -745,9 +745,13 @@ document.querySelectorAll('.nav-btn').forEach(btn => {
 // Map
 const bounds = L.latLngBounds(L.latLng(-75,-210), L.latLng(85,210));
 const map = L.map('map', { zoomControl:true, minZoom:2, maxZoom:10, maxBounds:bounds, maxBoundsViscosity:1.0 }).setView([20,10],2);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-  attribution:'© OpenStreetMap © CARTO', subdomains:'abcd', maxZoom:19, noWrap:true, bounds:bounds
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  maxZoom: 19,
+  noWrap: true,
+  bounds: bounds
 }).addTo(map);
+
 
 let markers=[], activeStyle='all', activeContext='all', activeYear=2024, historyOnly=false;
 
